@@ -1,0 +1,185 @@
+cart 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+h1{
+    text-align:center;
+    margin:20px;
+}
+
+main{
+    width:90%;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+.card{
+    width:300px;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.card img{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+}
+
+.card h2{
+    margin:10px 0;
+    font-size:22px;
+}
+
+.card h3{
+    color:green;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    background:red;
+    color:white;
+    cursor:pointer;
+}
+
+.bill{
+    width:350px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.bill h2{
+    margin-bottom:15px;
+}
+
+.bill p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+.bill h3{
+    margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>My Cart</h1>
+
+<main></main>
+
+<div class="bill">
+
+<h2>Bill Summary</h2>
+
+<p id="subtotal"></p>
+
+<p id="gst"></p>
+
+<p id="delivery"></p>
+
+<h3 id="total"></h3>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let main = document.querySelector("main");
+
+let total = 0;
+
+if(cart.length == 0){
+
+    main.innerHTML="<h2>Your Cart is Empty</h2>";
+
+}
+else{
+
+cart.forEach((el,index)=>{
+
+    let card=document.createElement("div");
+    card.classList.add("card");
+
+    let image=document.createElement("img");
+    let title=document.createElement("h2");
+    let price=document.createElement("h3");
+    let remove=document.createElement("button");
+
+    image.src=el.thumbnail;
+
+    title.innerText=el.title;
+
+    let p=Math.ceil(el.price*95);
+
+    price.innerText=`₹${p}`;
+
+    total+=p;
+
+    remove.innerText="Remove";
+
+    remove.addEventListener("click",()=>{
+
+        cart.splice(index,1);
+
+        localStorage.setItem("cart",JSON.stringify(cart));
+
+        location.reload();
+
+    });
+
+    card.append(image,title,price,remove);
+
+    main.append(card);
+
+});
+
+let gst=total*0.18;
+
+let delivery=50;
+
+let finalTotal=total+gst+delivery;
+
+document.getElementById("subtotal").innerText=`Subtotal : ₹${total}`;
+
+document.getElementById("gst").innerText=`GST (18%) : ₹${gst.toFixed(2)}`;
+
+document.getElementById("delivery").innerText=`Delivery : ₹50`;
+
+document.getElementById("total").innerText=`Total : ₹${finalTotal.toFixed(2)}`;
+
+}
+</script>
+
+    
+</body></html>
